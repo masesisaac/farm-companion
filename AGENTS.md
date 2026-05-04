@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a mobile-only Expo Router app. Tab routes live in `src/app/(tabs)/`: `index.tsx` is the Tools tab and `settings.tsx` is the Settings tab. Root stack screens, such as `src/app/feed-calculator.tsx`, live directly under `src/app/`. Shared UI belongs in `src/components/`, hooks in `src/hooks/`, and theme constants in `src/constants/theme.ts`. Static images and native app icons live under `assets/`. There is currently no dedicated test directory.
+This is a mobile-only Expo Router app. Tab routes live in `src/app/(tabs)/`: `index.tsx` is the Tools tab and `settings.tsx` is the Settings tab. Root stack screens and nested route stacks live under `src/app/`, such as `src/app/feed-calculator/`. Shared UI belongs in `src/components/`, hooks in `src/hooks/`, and theme constants in `src/constants/theme.ts`. Static images and native app icons live under `assets/`. There is currently no dedicated test directory.
 
 ## Build, Test, and Development Commands
 
@@ -10,6 +10,7 @@ This is a mobile-only Expo Router app. Tab routes live in `src/app/(tabs)/`: `in
 - `npm start`: start Expo for interactive mobile development.
 - `npm run ios`: start the app on the iOS simulator.
 - `npm run android`: start the app on an Android emulator or device.
+- `npm run format`: format project files with Prettier.
 - `npm run lint`: run Expo ESLint checks.
 - `npx tsc --noEmit`: run TypeScript validation without producing build output.
 
@@ -21,7 +22,7 @@ Use TypeScript and React function components. Keep route files in `src/app/` and
 
 ## Testing Guidelines
 
-No test framework is configured yet. For now, validate changes with `npm run lint` and `npx tsc --noEmit`. When adding tests, prefer colocated `*.test.ts` or `*.test.tsx` files near the code under test, and add an `npm test` script in `package.json`.
+No test framework is configured yet. For now, validate changes with `npm run format`, `npm run lint`, and `npx tsc --noEmit`. When adding tests, prefer colocated `*.test.ts` or `*.test.tsx` files near the code under test, and add an `npm test` script in `package.json`.
 
 ## Commit & Pull Request Guidelines
 
@@ -29,4 +30,4 @@ The current Git history only contains `Initial commit`, so there is no establish
 
 ## Agent-Specific Instructions
 
-Do not reintroduce web-only files, scripts, or dependencies. Avoid editing generated Expo files under `.expo/`. Preserve existing user changes in the working tree and keep edits scoped to the requested feature or documentation update.
+Do not reintroduce web-only files, scripts, or dependencies. Avoid editing generated Expo files under `.expo/`. Preserve existing user changes in the working tree and keep edits scoped to the requested feature or documentation update. Back buttons should not show text labels; configure stack navigators with `headerBackButtonDisplayMode: 'minimal'`. Run `npm run format` after editing files, then run the usual lint and TypeScript checks.

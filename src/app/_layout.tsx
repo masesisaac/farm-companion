@@ -11,12 +11,9 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AnimatedSplashOverlay />
-      <Stack>
+      <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Tools' }} />
-        <Stack.Screen
-          name="feed-calculator"
-          options={{ title: 'Feed Calculator', headerBackTitle: 'Tools' }}
-        />
+        <Stack.Screen name="feed-calculator" options={{ headerShown: false }} />
       </Stack>
     </ThemeProvider>
   );

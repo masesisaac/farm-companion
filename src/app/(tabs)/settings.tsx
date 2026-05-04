@@ -12,7 +12,8 @@ export default function SettingsScreen() {
     <ScrollView
       style={[styles.scrollView, { backgroundColor: theme.background }]}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={styles.contentContainer}>
+      contentContainerStyle={styles.contentContainer}
+    >
       <ThemedView style={styles.container}>
         <ThemedText type="subtitle">Settings</ThemedText>
       </ThemedView>

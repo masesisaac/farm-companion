@@ -14,7 +14,8 @@ export default function ToolsScreen() {
     <ScrollView
       style={[styles.scrollView, { backgroundColor: theme.background }]}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={styles.contentContainer}>
+      contentContainerStyle={styles.contentContainer}
+    >
       <ThemedView style={styles.container}>
         <ThemedText type="subtitle">Tools</ThemedText>
 
